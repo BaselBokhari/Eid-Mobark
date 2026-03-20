@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تهنئة باسل</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #00c6ff, #0072ff);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    color: white;
+    text-align: center;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0%}
+    50% {background-position: 100%}
+    100% {background-position: 0%}
+}
+
+.container {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #00c6ff;
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #00c6ff;
+}
+
+button:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px #00c6ff;
+}
+
+.message {
+    margin-top: 25px;
+    font-size: 22px;
+    display: none;
+    animation: fadeIn 1s ease;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎉 أهلاً وسهلاً 🎉</h2>
+
+    <button onclick="celebrate()">اضغط هنا</button>
+
+    <div class="message" id="msg">
+        كل عام وانتم بخير و الله يعيده علينا بالصحة و العافيه 🎊
+    </div>
+
+    <div class="footer">
+        تم صناعه هذه الصفحة من قبل المبرمج باسل بخاري 👨‍💻
+    </div>
+</div>
+
+<!-- صوت -->
+<audio id="sound" src="https://www.soundjay.com/human/applause-8.mp3"></audio>
+
+<!-- مكتبة الألعاب النارية -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+function celebrate() {
+    // إظهار الرسالة
+    document.getElementById("msg").style.display = "block";
+
+    // تشغيل الصوت
+    document.getElementById("sound").play();
+
+    // إطلاق الكونفيتي 🎉
+    confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+}
+</script>
+
+</body>
+</html>
